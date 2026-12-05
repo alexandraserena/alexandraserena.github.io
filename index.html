@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandra Serena</title>
+<meta name="description" content="Alexandra Serena, BSc in Artificial Intelligence. AI and machine learning projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..600&family=Newsreader:opsz,wght@6..72,400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="grad" aria-hidden="true"></canvas>
+
+<div class="page">
+  <header class="intro">
+    <div>
+      <h1>Alexandra<br>Serena</h1>
+      <p class="degree">BSc in Artificial Intelligence at UniPv, UniMi, UniMib</p>
+      <p class="bio">I study, develop and test AI systems by merging my technical foundations with my humanities studies. By approaching AI from an ever-growing human perspective, I reflect my passion in some hands-on projects that you can explore on this page.</p>
+    </div>
+    <nav class="contacts" aria-label="Contact">
+      <a href="mailto:alexandraserena04@gmail.com">alexandraserena04@gmail.com</a>
+      <a href="https://github.com/alexandraserena" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main class="shelf" aria-label="Projects">
+    <div class="row" id="row1"></div>
+    <div class="row" id="row2"></div>
+  </main>
+</div>
+
+<script src="projects.js"></script>
+<script>
+  const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const folder = (p, i) => `
+    <a class="folder" href="project.html?id=${encodeURIComponent(p.id)}" style="--d:${(-i*0.7).toFixed(1)}s;--r:${i%2 ? 1.2 : -1.2}deg">
+      <span class="back"></span><span class="paper"></span>
+      <span class="front"><span class="title">${esc(p.folder)}</span><span class="field">${esc(p.field)}</span><span class="dot"></span></span>
+    </a>`;
+  document.getElementById("row1").innerHTML = PROJECTS.slice(0,5).map(folder).join("");
+  document.getElementById("row2").innerHTML = PROJECTS.slice(5).map((p,i) => folder(p,i+5)).join("");
+</script>
+<script src="gradient.js"></script>
+</body>
+</html>
